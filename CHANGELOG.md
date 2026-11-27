@@ -3,6 +3,9 @@
 Sürüm numarası ana ekranın en altında görünür. Her güncellemede artırılır:
 düzeltmelerde son sayı (1.0.1), yeni özelliklerde ortadaki sayı (1.1.0).
 
+## 1.2.1
+- Ekranın açık kalması güçlendirildi: odadaki tüm modlarda (lobi dahil) ekran uyanık tutulur; uygulamaya geri dönülünce kilit otomatik yeniden alınır ve gece/gündüz sayacı hemen yetiştirilir; odadan çıkınca kilit bırakılır.
+
 ## 1.2.0
 - Yeni mod: **Gece Casusu** (oda modunda, yalnızca Spy Açık ile). Gündüz oyun normal oynanır; gündüz süresi dolunca ev sahibinin telefonu sesli "Gece oldu" der, herkesin ekranı kararır ve gözler kapanır.
 - Gece casuslar (birden fazlaysa hepsi, birbirini görerek) sessizce aynı oyuncuyu seçer. Süre dolunca "Uyanın" denir, seçilen oyuncu ölür ve ekranı kırmızı olur. Ortak seçim yoksa ya da seçim yapılmazsa kurban rastgele (casus olmayan, canlı) biri olur.

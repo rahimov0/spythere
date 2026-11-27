@@ -168,7 +168,7 @@ const sessClr=()=>{try{localStorage.removeItem(SK)}catch(e){}};
 function go(scr){if(scr==="home"){S.pre=null;try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}S.scr=scr;S.err="";render()}
 function lgf(){const e=document.getElementById("lgf");if(!e)return;e.hidden=S.scr==="home";document.getElementById("lgc").textContent=LANG.toUpperCase();document.getElementById("lgm").innerHTML=["tr","en","de","az","ru"].map(c=>`<button data-a="lg" data-i="${c}" class="${c===LANG?"p":""}">${c.toUpperCase()}</button>`).join("")}
 function render(){
-  const f=S.scr;lgf();if(f!=="room")document.body.classList.remove("dead","night");
+  const f=S.scr;if(f!=="room")unwake();lgf();if(f!=="room")document.body.classList.remove("dead","night");
   if(f==="home")home();else if(f==="lset")lset();else if(f==="lcard")lcard();else if(f==="lplay")play(true);
   else if(f==="rmenu")rmenu();else if(f==="cust")cust();else if(f==="pool")pool();else if(f==="locs")locs();else if(f==="room")roomView();
 }
@@ -243,7 +243,7 @@ const VT=()=>{const N=L.spies.length;
 return `<div class="card"><b>Casus kim?</b> <span class="tag">(${N} kişi seç)</span><div style="margin-top:10px">${Array.from({length:L.n},(_,i)=>`<div class="pl v ${L.sel.includes(i)?"sel":""}" data-a="lv" data-i="${i}"><span>${esc(nmL(L,i))}</span><span class="tag">${L.sel.includes(i)?"✓":""}</span></div>`).join("")}</div></div><button class="p" data-a="lres" ${L.sel.length!==N?"disabled":""}>Sonucu göster</button><button class="g" data-a="lback">Oyuna dön</button>`};
 const RS=(caught,N)=>caught?`Oyuncular kazandı!<div class="note" style="margin:6px 0 0">${N>1?"Tüm casuslar yakalandı.":"Casus yakalandı."}</div>`:`${N>1?"Casuslar kazandı!":"Casus kazandı!"}<div class="note" style="margin:6px 0 0">${N>1?"Kimse casusları yakalayamadı.":"Kimse casusu yakalayamadı."}</div>`;
 const LV=g=>{const q=g.res||{},sw=!q.caught,vm=RS(q.caught,(g.spies||[]).length);return `<div class="card"><div class="res ${sw?"lose":"win"}">${vm}</div>${q.sel?`<div class="note">Seçilenler: <b>${q.sel.map(x=>esc(nmL(g,x))).join(", ")}</b></div>`:""}</div>`};
-const VER="1.2.0";
+const VER="1.2.1";
 const BASE=location.origin+location.pathname.replace(/index\.html$/,"");
 let fbApp=null;
 async function fbJoin(name){
@@ -324,7 +324,8 @@ function roomView(){
   {const on=g.nm&&g.ph==="play"&&!g.win,dd=!!(on&&g.dead&&g.dead[pid]);
    document.body.classList.toggle("dead",dd);
    document.body.classList.toggle("night",!!(on&&!dd&&g.cy&&g.cy.ph==="night"&&(g.ord||[]).includes(pid)));
-   if(g.nm&&g.cy){const k=g.r+":"+g.cy.n+":"+g.cy.ph;if(on&&S.pk&&S.pk!==k){try{navigator.vibrate&&navigator.vibrate(g.cy.ph==="night"?[200,100,200]:400)}catch(e){}}S.pk=k;if(on)wake()}}
+   if(g.nm&&g.cy){const k=g.r+":"+g.cy.n+":"+g.cy.ph;if(on&&S.pk&&S.pk!==k){try{navigator.vibrate&&navigator.vibrate(g.cy.ph==="night"?[200,100,200]:400)}catch(e){}}S.pk=k}}
+  wake();
   if(g.ph==="play"||g.ph==="end"){
     if(S.lastR!==g.r){S.lastR=g.r;S.show=false;S.strike={}}
     const mp=g.players.find(p=>p.id===pid);S.vote=mp&&mp.vote?mp.vote:null;
@@ -386,6 +387,7 @@ function say(key){
   }catch(e){}
 }
 let wl=null;
+async function unwake(){try{if(wl){const w=wl;wl=null;await w.release()}}catch(e){wl=null}}
 async function wake(){try{if(navigator.wakeLock&&!wl){wl=await navigator.wakeLock.request("screen");wl.addEventListener("release",()=>{wl=null})}}catch(e){wl=null}}
 let lastNk=null;
 async function nightTick(){
@@ -523,7 +525,7 @@ document.addEventListener("click",async ev=>{
 });
 try{S.name=localStorage.getItem("casus_nm")||""}catch(e){}
 const poke=()=>{if(roomApi&&roomApi.poke)roomApi.poke();if(roomApi){hostFix();if(S.scr==="room"&&!S.busy)roomView()}};
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)poke()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){poke();if(S.scr==="room"){wl=null;wake();nightTick()}}});
 addEventListener("online",poke);addEventListener("pageshow",poke);addEventListener("focus",poke);
 const hm=location.hash.match(/^#oda-([a-z]{4})$/i);
 const ss0=sessGet();
