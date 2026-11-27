@@ -3,6 +3,15 @@
 Sürüm numarası ana ekranın en altında görünür. Her güncellemede artırılır:
 düzeltmelerde son sayı (1.0.1), yeni özelliklerde ortadaki sayı (1.1.0).
 
+## 1.2.0
+- Yeni mod: **Gece Casusu** (oda modunda, yalnızca Spy Açık ile). Gündüz oyun normal oynanır; gündüz süresi dolunca ev sahibinin telefonu sesli "Gece oldu" der, herkesin ekranı kararır ve gözler kapanır.
+- Gece casuslar (birden fazlaysa hepsi, birbirini görerek) sessizce aynı oyuncuyu seçer. Süre dolunca "Uyanın" denir, seçilen oyuncu ölür ve ekranı kırmızı olur. Ortak seçim yoksa ya da seçim yapılmazsa kurban rastgele (casus olmayan, canlı) biri olur.
+- Gündüz ve gece süreleri oyun başlamadan seçilir (varsayılan 6 dk / 60 sn).
+- Gündüz oylaması: herkes oy verince en çok oy alan oyuncu elenir (günde bir eleme; beraberlikte tekrar oy). Ölüler oy veremez.
+- Bitiş: tüm casuslar elenirse oyuncular, canlı normal oyuncu sayısı "casus × 2"ye inerse (1 casus: 3 kişi kalınca) casuslar kazanır. Gece modunda casus sayısı oyuncu sayısına göre sınırlanır (en az 4 oyuncu).
+- Ev sahibi cihazında ses (5 dil; Azerice için Türkçe ses yedeği), tüm cihazlarda titreşim ve ekranın açık kalması.
+- Yenileme, bağlantı kopması ve ev sahibi devri sırasında faz, ölüler ve seçimler korunur.
+
 ## 1.1.2
 - Sonuç ekranı yeniden yazıldı: büyük başlık kazananı söyler ("Oyuncular kazandı!" / "Casus kazandı!"), altındaki satır nedenini açıklar. Tek ve çok casus için ayrı metinler, 5 dilde.
 
