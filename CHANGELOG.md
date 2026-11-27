@@ -3,6 +3,11 @@
 Sürüm numarası ana ekranın en altında görünür. Her güncellemede artırılır:
 düzeltmelerde son sayı (1.0.1), yeni özelliklerde ortadaki sayı (1.1.0).
 
+## 1.3.0
+- Oylama (klasik ve gizli mod, oda ve tek telefon): artık casus sayısı kadar kişi seçilir (2 casus varsa tam 2 kişi, 3 casus varsa 3 kişi). Seçili kişiye tekrar dokunarak seçim geri alınabilir.
+- Oy, "Oyu onayla" → "Emin misin?" adımından sonra kesinleşir; "Vazgeç" ile seçime dönülebilir. Tek telefon modunda da sonuç açılmadan önce "Emin misin?" sorulur.
+- Sonuç kuralı aynı: oyuncuların kazanması için en çok oy alan casus sayısı kadar kişinin tamamı casus olmalı. Gece Casusu modunda gündüz oylaması eskisi gibi tek kişilik eleme oyudur.
+
 ## 1.2.1
 - Ekranın açık kalması güçlendirildi: odadaki tüm modlarda (lobi dahil) ekran uyanık tutulur; uygulamaya geri dönülünce kilit otomatik yeniden alınır ve gece/gündüz sayacı hemen yetiştirilir; odadan çıkınca kilit bırakılır.
 
